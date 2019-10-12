@@ -33,8 +33,16 @@ The Helm charts for a SiteWhere instance will now be more condensed since much o
 
 ## System Bootstrap Flow
 
+### Bootstrap Instance
+
 An instance is bootstrapped by adding a `SiteWhereInstance` resource along with the list of `SiteWhereMicroservice` resources that represent the microservices used to realize the instance. The microservices can bootstrap based completely on Kubernetes resources and no longer require Zookeeper.
 
-Depending on the `InstanceDatasetTemplate` associated with the `SiteWhereInstance`, users and tenants may be automatically bootstrapped into the instance. Each tenant created will result in a `SiteWhereTenant` resource being added (the existing APIs will be updated to create k8s resources rather than Zookeeper data).
+### Instance Management Microservice Goes Away
+
+All of the functionality in the current Instance Management microservice will now be taken care of by the SiteWhere operator. The task of bootstrapping tenants can be launched as `Job` resources which handle the tasks. There is no need to monitor the instance topology any more since that is always reflected by the k8s resources.
+
+### Populate Initial Users/Tenants
+
+Depending on the `InstanceDatasetTemplate` associated with the `SiteWhereInstance`, users and tenants may be automatically bootstrapped into the instance. Each tenant created by the scripts will result in a `SiteWhereTenant` resource being added (the existing APIs will be updated to create k8s resources rather than Zookeeper data). This bootstrap process will probably be moved into a [`Job`](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/) rather than the current approach of using a Kafka queue feeding updates to the instance management microservice.
 
 When a new `SiteWhereTenant` is detected by the operator, the `TenantConfigurationTemplate` is looked up in order to determine the default configuration for the new tenant. For each `SiteWhereMicroservice` associated with the instance, a new `TenantEngineConfiguration` is created that corresponds to the tenant/microservice combination. The operator realizes the configuration as a [`ConfigMap`](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/) which is made available to the microservice pods at runtime.
