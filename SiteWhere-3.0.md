@@ -19,7 +19,7 @@ SiteWhere 3.0 no longer uses the Spring Framework or Spring Boot due to performa
 
 In particular, the base boostrap has moved to [Quarkus](https://quarkus.io/) which supports many of the same concepts as Spring while offering compatibility with GraalVM. The goal of the transition is to take advantage of the native compilation capabilities of GraalVM to build native images for SiteWhere microservices, allowing them to start up an order of magnitude faster than the previous services and using a much smaller amount of memory.
 
-## How is a SiteWhere Instance Configured
+## How is a SiteWhere Instance Configured?
 SiteWhere configuration no longer depends on XML schemas and binary data stored in the ZooKeeper tree. Instead, custom resource definitions make up a hierarchy of configuration which makes it easy to configure a SiteWhere instance directly in Kubernetes without the need for external agents.
 
 ### Declare A `SiteWhereInstance` Resource
@@ -133,3 +133,5 @@ spec:
         logger.info(`[Create User] ${nonAdminUser.getUsername()}`)
       }
 ```
+## How are Tenants Configured?
+Tenants are also part of the Kubernetes CRD hierarchy in SiteWhere 3.0. They are no longer stored in the database, though they may still be accessed by the tenant APIs which delegate to the Kubernetes API server. Tenants may be created manually by submitting yaml to the k8s API server or via the SiteWhere APIs (either directly using REST or via the admin UI). Default system tenants may be configured by the `tenantManagement` dataset template as shown in the yaml above.
