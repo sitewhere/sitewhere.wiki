@@ -22,3 +22,14 @@ The operator should make the system easy to configure for operations personnel.
   * Each node in the configuration tree should be represented by a k8s resource so that the infrastructure can be introspected.
     * Ability to display the current configuration via command line tools such as `swctl`.
     * Ability to expose via API for UI tools such as SiteWhere EE Admin.
+
+### Component Catalog
+There will need to be a way to capture the list of components which may be installed via the infra operator.
+
+* **Metadata** - The catalog will provide the metadata used by the EE user interface to choose which components may be added/removed. 
+  * The catalog provides the structure for the hierarchy. Think of the catalog as classes and the nodes that plug into the structure as instances. 
+  * Can we offer different catalogs for different cloud providers?
+* **Versioning** - Do we support multiple versions of components, or is that locked in the catalog?
+  * Maybe catalogs have versions, but the components within them do not so that we can ensure that all the components in a catalog work together well.
+* **Dependencies** - Some components may have dependencies on other components being configured. 
+  * How do we capture this?
