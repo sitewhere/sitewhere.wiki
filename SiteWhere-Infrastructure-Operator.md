@@ -33,3 +33,43 @@ There will need to be a way to capture the list of components which may be insta
   * Maybe catalogs have versions, but the components within them do not so that we can ensure that all the components in a catalog work together well.
 * **Dependencies** - Some components may have dependencies on other components being configured. 
   * How do we capture this?
+
+## Ideas for Custom Resource Model
+These are some ideas for the potential k8s CRD model structure to capture the above.
+
+#### `InfraCatalog` - Top-level catalog CRD
+Captures catalog metadata such as:
+
+* Name
+* Description
+
+---
+
+#### `InfraCatalogItem` - Hierarchical entry in a `Catalog`
+Entry in a catalog which may be a child of another catalog item and belongs to a catalog.
+
+* Catalog Id
+* Parent `InfraCatalogItem` id (top-level item if null)
+* Name
+* Description
+* Default configuration (map)
+
+To build the catalog hierarchy, you can query for all `InfraCatalogItem` resources with a given `InfraCatalog` id. Then use the `Parent` field to organize the entries into a tree structure.
+
+---
+
+#### `InfraConfiguration` - Grouping of configured components chosen from an `InfraCatalog`
+Organizes infra components which have been configured based on a catalog.
+
+* `InfraCatalog` id
+* Name
+* Description
+
+---
+
+#### `InfraComponent` - Component instance configuration
+Contains information about a configured "instance" of a catalog item.
+
+* `InfraConfiguration` id
+* `InfraCatalogItem` id
+* Configuration (map) - Merged with default configuration from `InfraCatalogItem`
