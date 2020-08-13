@@ -45,7 +45,7 @@ Captures catalog metadata such as:
 
 ---
 
-#### `InfraCatalogItem` - Hierarchical entry in a `Catalog`
+#### `InfraCatalogItem` - Hierarchical entry in an `InfraCatalog`
 Entry in a catalog which may be a child of another catalog item and belongs to a catalog.
 
 * Catalog Id
