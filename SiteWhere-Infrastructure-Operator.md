@@ -8,3 +8,17 @@ The infrastructure operator will be used to control deployment of the SiteWhere 
 ## Target Users
 The user audience targeted by the operator is the operations team that deploys SiteWhere infrastructure either via the command line in Community Edition or via a user interface in Enterprise Edition. The approach should make their life easier by allowing them to add/remove/edit components via high-level configuration concepts rather than having to manually edit Helm charts or other low-level mechanisms.
 
+## Operator Requirements
+The following is a list of requirements we hope to address with the operator.
+
+### Ease of Configuration
+The operator should make the system easy to configure for operations personnel.
+
+* **Modular Component Hierarchy** - The component hierarchy should be modular so that a user can easily navigate to the components he wishes to configure. 
+  * There can be high-level groupings such as `Messaging` for Kafka, `Databases` for PostgreSQL, or `Communication` for Mosquitto MQTT. 
+  * This approach should also allow an arbitrary number of nested levels. For example `Databases` -> `Cloud` -> `Google Cloud SQL` -> `PostgreSQL`.
+  * **Note:** Not all components will result in deployment of Helm charts, but rather may act as metadata for configuring the referenced service. For example the `Google Cloud SQL` reference would contain metadata for connecting to the instance, but would not result in a chart being deployed.
+* **Introspection** - The configuration should support runtime introspection.
+  * Each node in the configuration tree should be represented by a k8s resource so that the infrastructure can be introspected.
+    * Ability to display the current configuration via command line tools such as `swctl`.
+    * Ability to expose via API for UI tools such as SiteWhere EE Admin.
