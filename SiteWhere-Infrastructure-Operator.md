@@ -27,7 +27,7 @@ The operator should make the system easy to configure for operations personnel.
 There will need to be a way to capture the list of components which may be installed via the infra operator.
 
 * **Metadata** - The catalog will provide the metadata used by the EE user interface to choose which components may be added/removed. 
-  * The catalog provides the structure for the hierarchy. Think of the catalog as classes and the nodes that plug into the structure as instances. 
+  * The catalog provides the structure for the hierarchy. Think of the catalog as classes and the components that plug into the structure as instances. There may be cases where more than one component plugs into a catalog item (e.g. multiple PostgreSQL servers)
   * Can we offer different catalogs for different cloud providers?
 * **Versioning** - Do we support multiple versions of components, or is that locked in the catalog?
   * Maybe catalogs have versions, but the components within them do not so that we can ensure that all the components in a catalog work together well.
