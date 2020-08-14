@@ -45,16 +45,26 @@ Captures catalog metadata such as:
 
 ---
 
-#### `InfraCatalogItem` - Hierarchical entry in an `InfraCatalog`
-Entry in a catalog which may be a child of another catalog item and belongs to a catalog.
+#### `InfraCatalogItemGroup` - Hierarchical entry in an `InfraCatalog`
+Grouping in a catalog which may be a child of another catalog item group.
 
 * `InfraCatalog` id
-* Parent `InfraCatalogItem` id (top-level item if null)
+* Parent `InfraCatalogItemGroup` id (top-level group if null)
+* Name
+* Description
+
+---
+
+#### `InfraCatalogItem` - Item entry in an `InfraCatalogItemGroup`
+Entry in a catalog item group.
+
+* `InfraCatalogItemGroup` id
 * Name
 * Description
 * Default configuration (map)
+* Multiplicity (can support multiple components that match an item)
 
-To build the catalog hierarchy, you can query for all `InfraCatalogItem` resources with a given `InfraCatalog` id. Then use the `Parent` field to organize the entries into a tree structure.
+To build the catalog hierarchy, you can query for all `InfraCatalogItemGroup` resources with a given `InfraCatalog` id. Then use the `Parent` field to organize the entries into a tree structure. Finally list all the `InfraCatalogItem` entries that match the groups to finish the tree.
 
 ---
 
