@@ -48,8 +48,8 @@ Captures catalog metadata such as:
 #### `InfraCatalogItemGroup` - Hierarchical entry in an `InfraCatalog`
 Grouping in a catalog which may be a child of another catalog item group.
 
-* `InfraCatalog` id
-* Parent `InfraCatalogItemGroup` id (top-level group if null)
+* `InfraCatalog` id _(linked via label)_
+* Parent `InfraCatalogItemGroup` id (top-level group if null) _(linked via label)_
 * Name
 * Description
 
@@ -58,7 +58,7 @@ Grouping in a catalog which may be a child of another catalog item group.
 #### `InfraCatalogItem` - Item entry in an `InfraCatalogItemGroup`
 Entry in a catalog item group.
 
-* `InfraCatalogItemGroup` id
+* `InfraCatalogItemGroup` id _(linked via label)_
 * Name
 * Description
 * Helm chart information (optional)
@@ -72,7 +72,7 @@ To build the catalog hierarchy, you can query for all `InfraCatalogItemGroup` re
 #### `InfraConfiguration` - Grouping of configured components chosen from an `InfraCatalog`
 Organizes infra components which have been configured based on a catalog.
 
-* `InfraCatalog` id
+* `InfraCatalog` id _(linked via label)_
 * Name
 * Description
 
@@ -81,6 +81,6 @@ Organizes infra components which have been configured based on a catalog.
 #### `InfraComponent` - Component instance configuration
 Contains information about a configured "instance" of a catalog item.
 
-* `InfraConfiguration` id
-* `InfraCatalogItem` id
+* `InfraConfiguration` id _(linked via label)_
+* `InfraCatalogItem` id _(linked via label)_
 * Configuration (map) - Merged with default configuration from `InfraCatalogItem`
