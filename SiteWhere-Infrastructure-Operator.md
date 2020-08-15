@@ -58,6 +58,7 @@ Grouping in a catalog which may be a child of another catalog item group.
 #### `InfraCatalogItem` - Item entry in an `InfraCatalogItemGroup`
 Entry in a catalog item group.
 
+* `InfraCatalog` id _(linked via label)_
 * `InfraCatalogItemGroup` id _(linked via label)_
 * Name
 * Description
