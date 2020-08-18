@@ -49,7 +49,7 @@ Captures catalog metadata such as:
 Grouping in a catalog which may be a child of another catalog item group.
 
 * `InfraCatalog` id _(linked via label)_
-* Parent `InfraCatalogItemGroup` id (top-level group if null) _(linked via label)_
+* Parent `InfraCatalogItemGroup` id (top-level group if null)
 * Name
 * Description
 
@@ -59,7 +59,7 @@ Grouping in a catalog which may be a child of another catalog item group.
 Entry in a catalog item group.
 
 * `InfraCatalog` id _(linked via label)_
-* `InfraCatalogItemGroup` id _(linked via label)_
+* `InfraCatalogItemGroup` id
 * Name
 * Description
 * Helm chart information (optional)
@@ -83,5 +83,5 @@ Organizes infra components which have been configured based on a catalog.
 Contains information about a configured "instance" of a catalog item.
 
 * `InfraConfiguration` id _(linked via label)_
-* `InfraCatalogItem` id _(linked via label)_
+* `InfraCatalogItem` id
 * Configuration (map) - Merged with default configuration from `InfraCatalogItem`
